@@ -1,0 +1,25 @@
+{
+  "train_loss": 0.9853511409759521,
+  "eval": {
+    "n": 500,
+    "exact_match": 0.648,
+    "token_f1": 0.9492632667445575,
+    "clause_agreement": 0.9896363636363636
+  },
+  "trainable_params": 4358144,
+  "config": {
+    "netid": "mgul2",
+    "model": "Qwen/Qwen2.5-Coder-1.5B-Instruct",
+    "rank": 16,
+    "alpha": 32,
+    "target_modules": "q_proj,k_proj,v_proj,o_proj",
+    "train_n": 4000,
+    "n": 500,
+    "epochs": 2,
+    "batch_size": 8,
+    "grad_accum": 4,
+    "lr": 0.0001,
+    "output_dir": "out/r16-lr1e-4",
+    "out": "results/r16-lr1e-4.json"
+  }
+}

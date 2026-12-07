@@ -1,0 +1,55 @@
+{
+  "course": "CS7050-F26",
+  "credited": false,
+  "declared_netid": "mgul2",
+  "ended_utc": "2026-12-05T23:55:25.234508+00:00",
+  "entrypoint": {
+    "argv": [
+      "text2sql/run_warehouse.py",
+      "lora",
+      "--netid",
+      "mgul2"
+    ],
+    "file": "/home/mehmet/school-project/text2sql/run_warehouse.py",
+    "sha256": "56c3360f7c6e32f8b9bc199733f6ea63006302a87a9b4dd37c878067922be45b"
+  },
+  "error": "AcceleratorError: CUDA error: device not ready\nSearch for `cudaErrorNotReady' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.\nCUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.\nFor debugging consider passing CUDA_LAUNCH_BLOCKING=1\nCompile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.\n",
+  "gpu_count": 1,
+  "gpu_seconds": 638.12,
+  "gpus": [
+    {
+      "compute_capability": "12.0",
+      "driver_version": "621.47",
+      "index": "0",
+      "memory_total": "32607 MiB",
+      "name": "NVIDIA GeForce RTX 5090",
+      "uuid": "GPU-2c527eb7-d154-e902-48c8-2336e3bab1a2"
+    }
+  ],
+  "identity": {
+    "jupyterhub_server": null,
+    "jupyterhub_user": null,
+    "namespace": null,
+    "node": null,
+    "os_user": "mehmet",
+    "pod": "DESKTOP-K53SQJC",
+    "python": "3.12.3"
+  },
+  "label": "t2sql-wh-lora-r32",
+  "netid_matches_login": null,
+  "notes": "Qwen/Qwen2.5-Coder-1.5B-Instruct mode=lora",
+  "peak_gpu_memory_bytes": 23304936448,
+  "run_id": "0e2b046f88bf",
+  "schema": "cs7050-receipt-1",
+  "started_utc": "2026-12-05T23:44:47.115329+00:00",
+  "status": "failed",
+  "torch": {
+    "available": true,
+    "cuda_available": true,
+    "cuda_version": "12.8",
+    "device_count": 1,
+    "device_name": "NVIDIA GeForce RTX 5090",
+    "torch_version": "2.11.0+cu128"
+  },
+  "wall_seconds": 638.12
+}

@@ -1,0 +1,19 @@
+# warehouse + ETL + mining
+drain3>=0.9.11
+psycopg2-binary>=2.9
+sqlalchemy>=2.0
+pandas>=2.2
+pyarrow>=15
+scikit-learn>=1.5
+mlxtend>=0.23
+xgboost>=2.1
+matplotlib>=3.9
+tabulate
+jupyter
+
+# LLM (already installed in .venv from the Sep 27 sweep; listed for reproducibility)
+# torch==2.11.0+cu128  (install from https://download.pytorch.org/whl/cu128)
+transformers
+peft
+datasets
+accelerate

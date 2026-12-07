@@ -1,0 +1,40 @@
+event_id,template,lines,alert_share
+E285,data TLB error interrupt,152734,1.0
+E296,data storage interrupt,63493,1.0
+E36,"ciod: Error reading message prefix on CioStream socket to <*>, Link has been sev",26546,1.0
+E276,Lustre mount FAILED : <*> : point <*>,26426,1.0
+E258,rts: kernel terminated for reason <*>,23338,1.0
+E21,ciod: Error reading message prefix after LOAD_MESSAGE on CioStream socket to <*>,15273,1.0
+E18,"Error receiving packet on tree network, expecting type <*> instead of type <*> (",6144,1.0
+E211,Lustre mount FAILED : <*> : block_id : location,5105,1.0
+E264,rts panic! - stopping execution,3983,1.0
+E29,"ciod: Error reading message prefix on CioStream socket to <*>, Connection reset ",2256,1.0
+E37,"ciod: Error reading message prefix on CioStream socket to <*>, Connection timed ",1991,1.0
+E298,Microloader Assertion,1504,0.999
+E136,ciod: LOGIN chdir(<*>) failed: Input/output error,816,1.0
+E257,Error: unable to mount filesystem,720,1.0
+E74,ciod: Error creating node map from file <*>: Device or resource busy,512,1.0
+E87,ciod: Error creating node map from file <*>: No child processes,320,1.0
+E304,Power deactivated: <*>,192,1.0
+E55,MailboxMonitor::serviceMailboxes() lib_ido_error: <*> socket closed,168,1.0
+E61,"MidplaneSwitchController::receiveTrain() iap failed: <*>, status=<*>",166,1.0
+E286,machine check interrupt,161,1.0
+E66,Power Good signal deactivated: <*>. A service action may be required.,94,1.0
+E97,machine check interrupt (bit=<*>): L3 major internal error,57,1.0
+E275,DDR machine check register: <*> <*>,47,1.0
+E134,idoproxy communication failure: socket closed,41,1.0
+E73,MidplaneSwitchController::sendTrain() port disconnected: <*>,24,1.0
+E226,ciodb exited abnormally due to signal: <*>,23,1.0
+E315,kernel panic,18,1.0
+E57,MidplaneSwitchController::parityAlignment() pap failed: <*> status=<*>,14,1.0
+E312,no ethernet link,14,1.0
+E65,external input interrupt (unit=<*> bit=<*>): uncorrectable torus error,10,1.0
+E51,machine check interrupt (bit=<*>): L2 dcache unit read return parity error,8,1.0
+E225,No power module <*> found found on link card,6,1.0
+E54,power module status fault detected on node card. status registers are: <*>,4,1.0
+E129,machine check interrupt (bit=<*>): L2 DCU read error,3,1.0
+E295,L3 major internal error,3,1.0
+E245,ciodb exited normally with exit code <*>,2,0.5
+E60,MidplaneSwitchController::clearPort() bll_clear_port failed: <*>,2,1.0
+E89,machine check interrupt (bit=<*>): Torus/Tree/GI read error <*>,2,1.0
+E49,external input interrupt (unit=<*> bit=<*>): tree header with no target waiting,1,1.0

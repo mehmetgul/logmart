@@ -1,0 +1,38 @@
+[
+  {
+    "query": "Q1",
+    "title": "Q1. Busiest failing node (BGL)",
+    "rows": 10,
+    "seconds": 0.406
+  },
+  {
+    "query": "Q2",
+    "title": "Q2. Failure rate by hour of day (both sources)",
+    "rows": 24,
+    "seconds": 4.647
+  },
+  {
+    "query": "Q3",
+    "title": "Q3. Top event templates inside failure windows vs. normal windows (lift)",
+    "rows": 10,
+    "seconds": 2.532
+  },
+  {
+    "query": "Q4",
+    "title": "Q4. Severity mix per component (BGL)  \u2014 drill-down node_component -> severity, as a pivot",
+    "rows": 14,
+    "seconds": 0.56
+  },
+  {
+    "query": "Q5",
+    "title": "Q5. Weekly failure trend with ROLLUP (BGL alerts by week, subtotal by month, grand total)",
+    "rows": 49,
+    "seconds": 1.163
+  },
+  {
+    "query": "Q6",
+    "title": "Q6 (bonus). Drill-down: for the busiest failing node, which components and templates fail",
+    "rows": 3,
+    "seconds": 0.598
+  }
+]

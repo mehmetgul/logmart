@@ -1,0 +1,11 @@
+event_id,template,pct_anomalous_blocks,pct_normal_blocks,lift
+E16,writeBlock <BLK> received exception java.io.IOException: Could not rea,19.16,0.00,
+E18,Receiving empty packet for block <BLK>,2.90,0.00,
+E19,Exception in receiveBlock for block <BLK> java.io.IOException: Connect,0.32,0.00,
+E20,writeBlock <BLK> received exception java.io.IOException: Connection re,0.32,0.00,
+E14,writeBlock <BLK> received exception <*>,0.30,0.00,
+E41,PendingReplicationMonitor timed out block <BLK>,0.27,0.00,
+E24,Exception in receiveBlock for block <BLK> <*>,0.23,0.00,
+E25,Changing block file offset of block <BLK> from <NUM> to <NUM> meta fil,0.23,0.00,
+E15,PacketResponder <BLK> <NUM> Exception <*>,0.17,0.00,
+E26,<IP>:Exception writing block <BLK> to mirror <IP>,0.15,0.00,

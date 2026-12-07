@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+out/
+out_lora/
+*.log
+data/raw/
+*.pyc
+data/processed/
+logs/
+report/*.pdf
+report/pg-*.jpg

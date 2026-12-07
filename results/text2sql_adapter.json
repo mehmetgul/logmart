@@ -1,0 +1,142 @@
+{
+  "sql-create-context adapter, zero-shot": {
+    "n": 367,
+    "exact_match": 0.0027247956403269754,
+    "token_f1": 0.3889655368124444,
+    "clause_agreement": 0.878622739658162,
+    "exec_accuracy": 0.043596730245231606,
+    "exec_error_rate": 0.5885558583106267,
+    "eval_seconds": 368.9,
+    "per_template_exact": {
+      "alert_share_component": 0.0,
+      "alerts_by_hour_of_day": 0.0,
+      "alerts_by_level": 0.0,
+      "alerts_by_node_top": 0.0,
+      "alerts_for_node": 0.0,
+      "alerts_on_day": 0.0,
+      "anomalous_blocks": 0.0,
+      "anomalous_blocks_with_event": 0.0,
+      "anomaly_rate": 0.0,
+      "avg_events_per_block": 0.0,
+      "block_label": 0.0,
+      "blocks_total": 0.0,
+      "blocks_with_event": 0.0,
+      "busiest_hours_on_day": 0.0,
+      "count_alert_lines": 0.0,
+      "count_lines_source": 0.5,
+      "distinct_nodes": 0.0,
+      "event_lift_anomalous": 0.0,
+      "events_in_block": 0.0,
+      "failed_windows": 0.0,
+      "first_last_ts": 0.0,
+      "lines_by_level": 0.0,
+      "lines_for_component": 0.0,
+      "lines_for_event": 0.0,
+      "lines_in_week": 0.0,
+      "lines_on_day": 0.0,
+      "messages_sample": 0.0,
+      "node_components": 0.0,
+      "node_top_event": 0.0,
+      "severity_mix": 0.0,
+      "template_text": 0.0,
+      "templates_per_source": 0.0,
+      "top_templates": 0.0,
+      "weekly_alerts": 0.0,
+      "window_failure_rate": 0.0
+    },
+    "samples": [
+      {
+        "q": "Query the warehouse: how many alert lines did node R53-M0-N4-I:J18-U01 produce.",
+        "pred": "SELECT COUNT(T2.line_id) FROM fact_log_event AS T1 JOIN dim_session_window AS T2 ON T1.window_key = T2.window_key WHERE T1.is_alert = 1 AND T1.message = \"Failure\" AND T1.node_comp_key = \"R53-M0-N4-I:J18-U01\" AND T1.severity_key = \"FATAL\"",
+        "gold": "SELECT COUNT(*) FROM fact_log_event f JOIN dim_node_component nc ON nc.node_comp_key = f.node_comp_key WHERE f.source = 'bgl' AND f.is_alert = 1 AND nc.node = 'R53-M0-N4-I:J18-U01'"
+      },
+      {
+        "q": "Event templates inside block blk_-5396192637092509598?",
+        "pred": "SELECT T2.template FROM fact_log_event AS T1 JOIN dim_event_template AS T2 ON T1.template_key = T2.template_key WHERE T1.node_comp_key IS NOT NULL AND T1.severity_key < 4 AND T1.window_key IN (SELECT T3.window_key FROM fact_window_event_count AS T3 JOIN dim_session_window AS T4 ON T3.window_key = T4.window_key WHERE T4.kind = 'block' AND T4.label = 1) AND T1.is_alert = 1 AND T1.message = 'Failure anomaly'",
+        "gold": "SELECT t.event_id, c.event_count FROM fact_window_event_count c JOIN dim_session_window w ON w.window_key = c.window_key JOIN dim_event_template t ON t.template_key = c.template_key WHERE w.source = 'hdfs' AND w.kind = 'block' AND w.window_id = 'blk_-5396192637092509598' ORDER BY c.event_count DESC"
+      },
+      {
+        "q": "Please tell me: how many HDFS blocks contain event E34?",
+        "pred": "SELECT COUNT(*) FROM fact_log_event WHERE source = 'hdfs' AND is_alert = 0 AND message = 'E34' AND time_key > (SELECT MIN(time_key) FROM dim_time WHERE day_of_week < 5 AND week % 2 = 0 AND month = 9 AND year = 2011)",
+        "gold": "SELECT COUNT(DISTINCT c.window_key) FROM fact_window_event_count c JOIN dim_session_window w ON w.window_key = c.window_key JOIN dim_event_template t ON t.template_key = c.template_key WHERE w.source = 'hdfs' AND w.kind = 'block' AND t.source = 'hdfs' AND t.event_id = 'E34'"
+      },
+      {
+        "q": "How many BGL alert lines were logged on 2005-10-04?",
+        "pred": "SELECT COUNT(*) FROM fact_log_event WHERE source = 'bgl' AND is_alert = 1 AND message = 'Failure anomaly' AND ts = '2005-10-04' AND time_key > (SELECT MIN(time_key) FROM dim_time WHERE day = '2005-10-04')",
+        "gold": "SELECT COUNT(*) FROM fact_log_event f JOIN dim_time d ON d.time_key = f.time_key WHERE f.source = 'bgl' AND f.is_alert = 1 AND d.day = '2005-10-04'"
+      },
+      {
+        "q": "Query the warehouse: which components appear on node R56-M1-N0-I:J18-U01 and with how many lines.",
+        "pred": "SELECT T2.component FROM dim_node_component AS T1 JOIN dim_time AS T2 ON T1.node_comp_key = T2.time_key WHERE T1.node = 'R56-M1-N0-I:J18-U01'",
+        "gold": "SELECT nc.component, COUNT(*) AS lines FROM fact_log_event f JOIN dim_node_component nc ON nc.node_comp_key = f.node_comp_key WHERE nc.node = 'R56-M1-N0-I:J18-U01' GROUP BY nc.component ORDER BY lines DESC"
+      },
+      {
+        "q": "How many bgl lines were logged on 2006-01-03?",
+        "pred": "SELECT COUNT(*) FROM fact_log_event WHERE source = 'bgl' AND is_alert = 1 AND message = 'Failure anomaly' AND ts > '2006-01-03 00:00:00' AND time_key < (SELECT MAX(time_key) FROM dim_time WHERE day = '2006-01-03')",
+        "gold": "SELECT COUNT(*) FROM fact_log_event f JOIN dim_time d ON d.time_key = f.time_key WHERE f.source = 'bgl' AND d.day = '2006-01-03'"
+      },
+      {
+        "q": "Give me 20 raw lines of template E27 from bgl.",
+        "pred": "SELECT COUNT(*), T3.source FROM fact_log_event AS T1 JOIN dim_event_template AS T2 ON T1.template_key = T2.template_key JOIN dim_time AS T3 ON T1.time_key = T3.time_key WHERE T2.event_id = \"E27\" AND T1.node_comp_key IS NULL AND T1.severity_key < 5 AND T1.window_key IN (SELECT window_key FROM dim_session_window WHERE kind = \"fixed_1h\" OR kind = \"sliding_6h\" AND label = 1) AND T1.is_alert = 1 AND T1.message = \"HDFS block error\" AND T1.pid > 0 AND T1.source = \"BGL\" GROUP BY T3.source LIMIT 20",
+        "gold": "SELECT f.message FROM fact_log_event f JOIN dim_event_template t ON t.template_key = f.template_key WHERE f.source = 'bgl' AND t.event_id = 'E27' ORDER BY f.line_id LIMIT 20"
+      },
+      {
+        "q": "Please tell me: how many alert lines did node R47-M1-NC-I:J18-U01 produce?",
+        "pred": "SELECT COUNT(DISTINCT T2.line_id) FROM fact_log_event AS T1 JOIN dim_session_window AS T2 ON T1.window_key = T2.window_key WHERE T1.is_alert = 1 AND T1.message = \"Failure\" AND T1.node_comp_key = \"R47-M1-NC-I:J18-U01\" AND T1.severity_key = \"NC\"",
+        "gold": "SELECT COUNT(*) FROM fact_log_event f JOIN dim_node_component nc ON nc.node_comp_key = f.node_comp_key WHERE f.source = 'bgl' AND f.is_alert = 1 AND nc.node = 'R47-M1-NC-I:J18-U01'"
+      },
+      {
+        "q": "Please tell me: is block blk_6674964250102872914 anomalous?",
+        "pred": "SELECT COUNT(*) FROM fact_window_event_count AS T1 JOIN dim_session_window AS T2 ON T1.window_key = T2.window_key JOIN fact_log_event AS T3 ON T2.label = T3.pid WHERE T3.source = 'hdfs' AND T3.is_alert = 1 AND T3.message = 'blk_6674964250102872914' AND T3.template_key = 1 AND T3.node_comp_key = 1 AND T3.severity_key = 1",
+        "gold": "SELECT label FROM dim_session_window WHERE source = 'hdfs' AND kind = 'block' AND window_id = 'blk_6674964250102872914'"
+      },
+      {
+        "q": "Count blocks containing E6 per label.",
+        "pred": "SELECT COUNT(DISTINCT T2.line_id), T3.label FROM fact_log_event AS T1 JOIN dim_session_window AS T2 ON T1.window_key = T2.window_key JOIN fact_window_event_count AS T3 ON T2.window_key = T3.window_key WHERE T1.source = 'hdfs' AND T1.is_alert = 0 AND T1.message = 'E6' AND T1.severity_key = 4 AND T1.node_comp_key = 5000000000000000 AND T1.template_key = 9000000000000000 GROUP BY T3.label",
+        "gold": "SELECT w.label, COUNT(DISTINCT c.window_key) AS blocks FROM fact_window_event_count c JOIN dim_session_window w ON w.window_key = c.window_key JOIN dim_event_template t ON t.template_key = c.template_key WHERE w.source = 'hdfs' AND w.kind = 'block' AND t.source = 'hdfs' AND t.event_id = 'E6' GROUP BY w.label ORDER BY w.label"
+      },
+      {
+        "q": "Count failing HDFS blocks that include E9.",
+        "pred": "SELECT COUNT(*) FROM fact_log_event WHERE source = 'hdfs' AND is_alert = 1 AND message LIKE '%E9%' AND severity_key IN (SELECT severity_key FROM dim_severity WHERE level = 'failure' AND rank < 2) AND template_key IN (SELECT template_key FROM dim_event_template WHERE source = 'hdfs') AND node_comp_key IN (SELECT node_comp_key FROM dim_node_component WHERE component = 'E9') AND time_key > (SELECT MIN(time_key) FROM dim_time WHERE day_of_week < 5 AND week % 2 = 0)",
+        "gold": "SELECT COUNT(DISTINCT c.window_key) FROM fact_window_event_count c JOIN dim_session_window w ON w.window_key = c.window_key JOIN dim_event_template t ON t.template_key = c.template_key WHERE w.source = 'hdfs' AND w.kind = 'block' AND w.label = 1 AND t.source = 'hdfs' AND t.event_id = 'E9'"
+      },
+      {
+        "q": "Query the warehouse: how many lines match event E17 in hdfs.",
+        "pred": "SELECT COUNT(line_id) FROM fact_log_event WHERE source = 'hdfs' AND template_key = (SELECT template_key FROM dim_event_template WHERE event_id = 'E17') AND node_comp_key = NULL AND severity_key = NULL AND window_key = NULL AND pid > 0 AND is_alert = 0 AND message = NULL",
+        "gold": "SELECT COUNT(*) FROM fact_log_event f JOIN dim_event_template t ON t.template_key = f.template_key WHERE f.source = 'hdfs' AND t.event_id = 'E17'"
+      },
+      {
+        "q": "How often does bgl event E218 appear?",
+        "pred": "SELECT COUNT(*) FROM fact_window_event_count WHERE template_key = (SELECT template_key FROM dim_event_template WHERE source = 'BGL' AND event_id = 'E218') AND label = 1",
+        "gold": "SELECT COUNT(*) FROM fact_log_event f JOIN dim_event_template t ON t.template_key = f.template_key WHERE f.source = 'bgl' AND t.event_id = 'E218'"
+      },
+      {
+        "q": "Please tell me: what is the most common event on node R51-M1-N0-I:J18-U11?",
+        "pred": "SELECT T2.source, T3.template, T4.node, T5.severity FROM fact_log_event AS T1 JOIN dim_time AS T2 ON T1.time_key = T2.time_key JOIN dim_node_component AS T4 ON T1.node_comp_key = T4.node_comp_key JOIN dim_severity AS T5 ON T1.severity_key = T5.severity_key WHERE T1.is_alert = 1 AND T1.message = \"BGL alert line\" AND T1.pid > 0 AND T4.component = \"J18-U11\" AND T4.node = \"R51-M1-N0-I\"",
+        "gold": "SELECT t.event_id, COUNT(*) AS lines FROM fact_log_event f JOIN dim_node_component nc ON nc.node_comp_key = f.node_comp_key JOIN dim_event_template t ON t.template_key = f.template_key WHERE nc.node = 'R51-M1-N0-I:J18-U11' GROUP BY t.event_id ORDER BY lines DESC LIMIT 1"
+      },
+      {
+        "q": "Count bgl events in week 42, 2005.",
+        "pred": "SELECT COUNT(*) FROM fact_window_event_count WHERE template_key IN (SELECT template_key FROM dim_event_template WHERE source = 'BGL') AND event_count > 0 AND window_key IN (SELECT window_key FROM dim_session_window WHERE kind = 'BLOCK' AND year = 2005 AND week = 42)",
+        "gold": "SELECT COUNT(*) FROM fact_log_event f JOIN dim_time d ON d.time_key = f.time_key WHERE f.source = 'bgl' AND d.year = 2005 AND d.week = 42"
+      }
+    ]
+  },
+  "config": {
+    "mode": "adapter",
+    "netid": "mgul2",
+    "model": "Qwen/Qwen2.5-Coder-1.5B-Instruct",
+    "adapter": "out/mlp-r32-lr5e-4-3ep/adapter",
+    "shots": 3,
+    "batch_size": 8,
+    "grad_accum": 4,
+    "rank": 32,
+    "alpha": 64,
+    "target_modules": "q_proj,k_proj,v_proj,o_proj,gate_proj,up_proj,down_proj",
+    "lr": 0.0005,
+    "epochs": 3,
+    "train_n": 0,
+    "output_dir": "out/warehouse-lora",
+    "out": ""
+  }
+}

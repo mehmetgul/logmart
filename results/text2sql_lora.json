@@ -1,0 +1,249 @@
+{
+  "lora": {
+    "n": 367,
+    "exact_match": 0.9863760217983651,
+    "token_f1": 0.9977033865317244,
+    "clause_agreement": 1.0,
+    "exec_accuracy": 0.989100817438692,
+    "exec_error_rate": 0.0,
+    "eval_seconds": 1490.3,
+    "per_template_exact": {
+      "alert_share_component": 1.0,
+      "alerts_by_hour_of_day": 1.0,
+      "alerts_by_level": 0.0,
+      "alerts_by_node_top": 1.0,
+      "alerts_for_node": 1.0,
+      "alerts_on_day": 1.0,
+      "anomalous_blocks": 1.0,
+      "anomalous_blocks_with_event": 1.0,
+      "anomaly_rate": 1.0,
+      "avg_events_per_block": 1.0,
+      "block_label": 1.0,
+      "blocks_total": 1.0,
+      "blocks_with_event": 1.0,
+      "busiest_hours_on_day": 1.0,
+      "count_alert_lines": 1.0,
+      "count_lines_source": 1.0,
+      "distinct_nodes": 1.0,
+      "event_lift_anomalous": 1.0,
+      "events_in_block": 1.0,
+      "failed_windows": 1.0,
+      "first_last_ts": 1.0,
+      "lines_by_level": 0.833,
+      "lines_for_component": 0.95,
+      "lines_for_event": 1.0,
+      "lines_in_week": 1.0,
+      "lines_on_day": 1.0,
+      "messages_sample": 1.0,
+      "node_components": 1.0,
+      "node_top_event": 1.0,
+      "severity_mix": 0.5,
+      "template_text": 1.0,
+      "templates_per_source": 1.0,
+      "top_templates": 1.0,
+      "weekly_alerts": 1.0,
+      "window_failure_rate": 1.0
+    },
+    "samples": [
+      {
+        "q": "Query the warehouse: how many alert lines did node R53-M0-N4-I:J18-U01 produce.",
+        "pred": "SELECT COUNT(*) FROM fact_log_event f JOIN dim_node_component nc ON nc.node_comp_key = f.node_comp_key WHERE f.source = 'bgl' AND f.is_alert = 1 AND nc.node = 'R53-M0-N4-I:J18-U01'",
+        "gold": "SELECT COUNT(*) FROM fact_log_event f JOIN dim_node_component nc ON nc.node_comp_key = f.node_comp_key WHERE f.source = 'bgl' AND f.is_alert = 1 AND nc.node = 'R53-M0-N4-I:J18-U01'"
+      },
+      {
+        "q": "Event templates inside block blk_-5396192637092509598?",
+        "pred": "SELECT t.event_id, c.event_count FROM fact_window_event_count c JOIN dim_session_window w ON w.window_key = c.window_key JOIN dim_event_template t ON t.template_key = c.template_key WHERE w.source = 'hdfs' AND w.kind = 'block' AND w.window_id = 'blk_-5396192637092509598' ORDER BY c.event_count DESC",
+        "gold": "SELECT t.event_id, c.event_count FROM fact_window_event_count c JOIN dim_session_window w ON w.window_key = c.window_key JOIN dim_event_template t ON t.template_key = c.template_key WHERE w.source = 'hdfs' AND w.kind = 'block' AND w.window_id = 'blk_-5396192637092509598' ORDER BY c.event_count DESC"
+      },
+      {
+        "q": "Please tell me: how many HDFS blocks contain event E34?",
+        "pred": "SELECT COUNT(DISTINCT c.window_key) FROM fact_window_event_count c JOIN dim_session_window w ON w.window_key = c.window_key JOIN dim_event_template t ON t.template_key = c.template_key WHERE w.source = 'hdfs' AND w.kind = 'block' AND t.source = 'hdfs' AND t.event_id = 'E34'",
+        "gold": "SELECT COUNT(DISTINCT c.window_key) FROM fact_window_event_count c JOIN dim_session_window w ON w.window_key = c.window_key JOIN dim_event_template t ON t.template_key = c.template_key WHERE w.source = 'hdfs' AND w.kind = 'block' AND t.source = 'hdfs' AND t.event_id = 'E34'"
+      },
+      {
+        "q": "How many BGL alert lines were logged on 2005-10-04?",
+        "pred": "SELECT COUNT(*) FROM fact_log_event f JOIN dim_time d ON d.time_key = f.time_key WHERE f.source = 'bgl' AND f.is_alert = 1 AND d.day = '2005-10-04'",
+        "gold": "SELECT COUNT(*) FROM fact_log_event f JOIN dim_time d ON d.time_key = f.time_key WHERE f.source = 'bgl' AND f.is_alert = 1 AND d.day = '2005-10-04'"
+      },
+      {
+        "q": "Query the warehouse: which components appear on node R56-M1-N0-I:J18-U01 and with how many lines.",
+        "pred": "SELECT nc.component, COUNT(*) AS lines FROM fact_log_event f JOIN dim_node_component nc ON nc.node_comp_key = f.node_comp_key WHERE nc.node = 'R56-M1-N0-I:J18-U01' GROUP BY nc.component ORDER BY lines DESC",
+        "gold": "SELECT nc.component, COUNT(*) AS lines FROM fact_log_event f JOIN dim_node_component nc ON nc.node_comp_key = f.node_comp_key WHERE nc.node = 'R56-M1-N0-I:J18-U01' GROUP BY nc.component ORDER BY lines DESC"
+      },
+      {
+        "q": "How many bgl lines were logged on 2006-01-03?",
+        "pred": "SELECT COUNT(*) FROM fact_log_event f JOIN dim_time d ON d.time_key = f.time_key WHERE f.source = 'bgl' AND d.day = '2006-01-03'",
+        "gold": "SELECT COUNT(*) FROM fact_log_event f JOIN dim_time d ON d.time_key = f.time_key WHERE f.source = 'bgl' AND d.day = '2006-01-03'"
+      },
+      {
+        "q": "Give me 20 raw lines of template E27 from bgl.",
+        "pred": "SELECT f.message FROM fact_log_event f JOIN dim_event_template t ON t.template_key = f.template_key WHERE f.source = 'bgl' AND t.event_id = 'E27' ORDER BY f.line_id LIMIT 20",
+        "gold": "SELECT f.message FROM fact_log_event f JOIN dim_event_template t ON t.template_key = f.template_key WHERE f.source = 'bgl' AND t.event_id = 'E27' ORDER BY f.line_id LIMIT 20"
+      },
+      {
+        "q": "Please tell me: how many alert lines did node R47-M1-NC-I:J18-U01 produce?",
+        "pred": "SELECT COUNT(*) FROM fact_log_event f JOIN dim_node_component nc ON nc.node_comp_key = f.node_comp_key WHERE f.source = 'bgl' AND f.is_alert = 1 AND nc.node = 'R47-M1-NC-I:J18-U01'",
+        "gold": "SELECT COUNT(*) FROM fact_log_event f JOIN dim_node_component nc ON nc.node_comp_key = f.node_comp_key WHERE f.source = 'bgl' AND f.is_alert = 1 AND nc.node = 'R47-M1-NC-I:J18-U01'"
+      },
+      {
+        "q": "Please tell me: is block blk_6674964250102872914 anomalous?",
+        "pred": "SELECT label FROM dim_session_window WHERE source = 'hdfs' AND kind = 'block' AND window_id = 'blk_6674964250102872914'",
+        "gold": "SELECT label FROM dim_session_window WHERE source = 'hdfs' AND kind = 'block' AND window_id = 'blk_6674964250102872914'"
+      },
+      {
+        "q": "Count blocks containing E6 per label.",
+        "pred": "SELECT w.label, COUNT(DISTINCT c.window_key) AS blocks FROM fact_window_event_count c JOIN dim_session_window w ON w.window_key = c.window_key JOIN dim_event_template t ON t.template_key = c.template_key WHERE w.source = 'hdfs' AND w.kind = 'block' AND t.source = 'hdfs' AND t.event_id = 'E6' GROUP BY w.label ORDER BY w.label",
+        "gold": "SELECT w.label, COUNT(DISTINCT c.window_key) AS blocks FROM fact_window_event_count c JOIN dim_session_window w ON w.window_key = c.window_key JOIN dim_event_template t ON t.template_key = c.template_key WHERE w.source = 'hdfs' AND w.kind = 'block' AND t.source = 'hdfs' AND t.event_id = 'E6' GROUP BY w.label ORDER BY w.label"
+      },
+      {
+        "q": "Count failing HDFS blocks that include E9.",
+        "pred": "SELECT COUNT(DISTINCT c.window_key) FROM fact_window_event_count c JOIN dim_session_window w ON w.window_key = c.window_key JOIN dim_event_template t ON t.template_key = c.template_key WHERE w.source = 'hdfs' AND w.kind = 'block' AND w.label = 1 AND t.source = 'hdfs' AND t.event_id = 'E9'",
+        "gold": "SELECT COUNT(DISTINCT c.window_key) FROM fact_window_event_count c JOIN dim_session_window w ON w.window_key = c.window_key JOIN dim_event_template t ON t.template_key = c.template_key WHERE w.source = 'hdfs' AND w.kind = 'block' AND w.label = 1 AND t.source = 'hdfs' AND t.event_id = 'E9'"
+      },
+      {
+        "q": "Query the warehouse: how many lines match event E17 in hdfs.",
+        "pred": "SELECT COUNT(*) FROM fact_log_event f JOIN dim_event_template t ON t.template_key = f.template_key WHERE f.source = 'hdfs' AND t.event_id = 'E17'",
+        "gold": "SELECT COUNT(*) FROM fact_log_event f JOIN dim_event_template t ON t.template_key = f.template_key WHERE f.source = 'hdfs' AND t.event_id = 'E17'"
+      },
+      {
+        "q": "How often does bgl event E218 appear?",
+        "pred": "SELECT COUNT(*) FROM fact_log_event f JOIN dim_event_template t ON t.template_key = f.template_key WHERE f.source = 'bgl' AND t.event_id = 'E218'",
+        "gold": "SELECT COUNT(*) FROM fact_log_event f JOIN dim_event_template t ON t.template_key = f.template_key WHERE f.source = 'bgl' AND t.event_id = 'E218'"
+      },
+      {
+        "q": "Please tell me: what is the most common event on node R51-M1-N0-I:J18-U11?",
+        "pred": "SELECT t.event_id, COUNT(*) AS lines FROM fact_log_event f JOIN dim_node_component nc ON nc.node_comp_key = f.node_comp_key JOIN dim_event_template t ON t.template_key = f.template_key WHERE nc.node = 'R51-M1-N0-I:J18-U11' GROUP BY t.event_id ORDER BY lines DESC LIMIT 1",
+        "gold": "SELECT t.event_id, COUNT(*) AS lines FROM fact_log_event f JOIN dim_node_component nc ON nc.node_comp_key = f.node_comp_key JOIN dim_event_template t ON t.template_key = f.template_key WHERE nc.node = 'R51-M1-N0-I:J18-U11' GROUP BY t.event_id ORDER BY lines DESC LIMIT 1"
+      },
+      {
+        "q": "Count bgl events in week 42, 2005.",
+        "pred": "SELECT COUNT(*) FROM fact_log_event f JOIN dim_time d ON d.time_key = f.time_key WHERE f.source = 'bgl' AND d.year = 2005 AND d.week = 42",
+        "gold": "SELECT COUNT(*) FROM fact_log_event f JOIN dim_time d ON d.time_key = f.time_key WHERE f.source = 'bgl' AND d.year = 2005 AND d.week = 42"
+      }
+    ],
+    "train_loss": 0.11626000032908675,
+    "train_seconds": 1210.0,
+    "train_n": 1468,
+    "trainable_params": 36929536,
+    "peak_vram_gb": 22.58,
+    "log_history": [
+      {
+        "loss": 1.0336267471313476,
+        "grad_norm": 1.0618561506271362,
+        "learning_rate": 0.000498884926876821,
+        "epoch": 0.21739130434782608,
+        "step": 10
+      },
+      {
+        "loss": 0.09683983922004699,
+        "grad_norm": 0.9673066139221191,
+        "learning_rate": 0.00048645431042515866,
+        "epoch": 0.43478260869565216,
+        "step": 20
+      },
+      {
+        "loss": 0.05856666564941406,
+        "grad_norm": 0.09597005695104599,
+        "learning_rate": 0.0004608919179968457,
+        "epoch": 0.6521739130434783,
+        "step": 30
+      },
+      {
+        "loss": 0.04778449535369873,
+        "grad_norm": 0.08211849629878998,
+        "learning_rate": 0.00042361738795750216,
+        "epoch": 0.8695652173913043,
+        "step": 40
+      },
+      {
+        "loss": 0.042145568132400515,
+        "grad_norm": 0.05176995322108269,
+        "learning_rate": 0.00037670080639366,
+        "epoch": 1.0869565217391304,
+        "step": 50
+      },
+      {
+        "loss": 0.03957647085189819,
+        "grad_norm": 0.04442206025123596,
+        "learning_rate": 0.00032274774237944114,
+        "epoch": 1.3043478260869565,
+        "step": 60
+      },
+      {
+        "loss": 0.03730591237545013,
+        "grad_norm": 0.04350651055574417,
+        "learning_rate": 0.0002647545445481807,
+        "epoch": 1.5217391304347827,
+        "step": 70
+      },
+      {
+        "loss": 0.04085403978824616,
+        "grad_norm": 0.04100007936358452,
+        "learning_rate": 0.0002059419352488196,
+        "epoch": 1.7391304347826086,
+        "step": 80
+      },
+      {
+        "loss": 0.03785853981971741,
+        "grad_norm": 0.050037652254104614,
+        "learning_rate": 0.0001495761438367577,
+        "epoch": 1.9565217391304348,
+        "step": 90
+      },
+      {
+        "loss": 0.03480856716632843,
+        "grad_norm": 0.03349410742521286,
+        "learning_rate": 9.87875126780907e-05,
+        "epoch": 2.1739130434782608,
+        "step": 100
+      },
+      {
+        "loss": 0.034447702765464785,
+        "grad_norm": 0.04273684695363045,
+        "learning_rate": 5.639664980207024e-05,
+        "epoch": 2.391304347826087,
+        "step": 110
+      },
+      {
+        "loss": 0.03530813157558441,
+        "grad_norm": 0.03812040761113167,
+        "learning_rate": 2.4757783024395242e-05,
+        "epoch": 2.608695652173913,
+        "step": 120
+      },
+      {
+        "loss": 0.03588672578334808,
+        "grad_norm": 0.04236604645848274,
+        "learning_rate": 5.628015059465363e-06,
+        "epoch": 2.8260869565217392,
+        "step": 130
+      },
+      {
+        "train_runtime": 1209.7956,
+        "train_samples_per_second": 3.64,
+        "train_steps_per_second": 0.114,
+        "total_flos": 1.5640739333885952e+16,
+        "train_loss": 0.11626000032908675,
+        "epoch": 3.0,
+        "step": 138
+      }
+    ]
+  },
+  "config": {
+    "mode": "lora",
+    "netid": "mgul2",
+    "model": "Qwen/Qwen2.5-Coder-1.5B-Instruct",
+    "adapter": "out/mlp-r32-lr5e-4-3ep/adapter",
+    "shots": 3,
+    "batch_size": 8,
+    "grad_accum": 4,
+    "rank": 32,
+    "alpha": 64,
+    "target_modules": "q_proj,k_proj,v_proj,o_proj,gate_proj,up_proj,down_proj",
+    "lr": 0.0005,
+    "epochs": 3,
+    "train_n": 0,
+    "output_dir": "out/warehouse-lora",
+    "out": ""
+  }
+}

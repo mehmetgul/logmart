@@ -1,0 +1,55 @@
+{
+  "course": "CS7050-F26",
+  "credited": true,
+  "declared_netid": "mgul2",
+  "ended_utc": "2026-12-06T02:21:45.163504+00:00",
+  "entrypoint": {
+    "argv": [
+      "text2sql/run_warehouse.py",
+      "lora",
+      "--netid",
+      "mgul2"
+    ],
+    "file": "/home/mehmet/school-project/text2sql/run_warehouse.py",
+    "sha256": "56c3360f7c6e32f8b9bc199733f6ea63006302a87a9b4dd37c878067922be45b"
+  },
+  "error": null,
+  "gpu_count": 1,
+  "gpu_seconds": 2709.59,
+  "gpus": [
+    {
+      "compute_capability": "12.0",
+      "driver_version": "621.47",
+      "index": "0",
+      "memory_total": "32607 MiB",
+      "name": "NVIDIA GeForce RTX 5090",
+      "uuid": "GPU-2c527eb7-d154-e902-48c8-2336e3bab1a2"
+    }
+  ],
+  "identity": {
+    "jupyterhub_server": null,
+    "jupyterhub_user": null,
+    "namespace": null,
+    "node": null,
+    "os_user": "mehmet",
+    "pod": "DESKTOP-K53SQJC",
+    "python": "3.12.3"
+  },
+  "label": "t2sql-wh-lora-r32",
+  "netid_matches_login": null,
+  "notes": "Qwen/Qwen2.5-Coder-1.5B-Instruct mode=lora",
+  "peak_gpu_memory_bytes": 24244743168,
+  "run_id": "a38821459140",
+  "schema": "cs7050-receipt-1",
+  "started_utc": "2026-12-06T01:36:35.578136+00:00",
+  "status": "ok",
+  "torch": {
+    "available": true,
+    "cuda_available": true,
+    "cuda_version": "12.8",
+    "device_count": 1,
+    "device_name": "NVIDIA GeForce RTX 5090",
+    "torch_version": "2.11.0+cu128"
+  },
+  "wall_seconds": 2709.59
+}

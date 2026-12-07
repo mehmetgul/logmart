@@ -1,0 +1,1613 @@
+{
+ "parse": {
+  "hdfs": {
+   "lines": 11175629,
+   "quarantined": 0,
+   "templates": 46,
+   "seconds": 96.3,
+   "lines_per_s": 116000,
+   "templates_matching_loghub": 45,
+   "loghub_templates": 29,
+   "loghub_hit": 27,
+   "line_share": 0.8473,
+   "unmatched": "E3 PacketResponder <NUM> for block <BLK> <*> (1,706,728 lines)"
+  },
+  "bgl": {
+   "lines": 4631261,
+   "quarantined": 0,
+   "templates": 320,
+   "seconds": 25.9,
+   "drain_sample": {
+    "lines": 500000,
+    "our_templates": 113,
+    "loghub_templates": 128,
+    "purity": 0.9997,
+    "completeness": 1.0,
+    "lines_per_s": 571483
+   }
+  }
+ },
+ "load": {
+  "hdfs": {
+   "copy_rows": 11175629,
+   "fact_seconds": 207.7,
+   "total_seconds": 278,
+   "windows": 575061,
+   "anomalous": 16838,
+   "feature_rows": 4170664
+  },
+  "bgl": {
+   "copy_rows": 4631261,
+   "fact_seconds": 64.5,
+   "total_seconds": 95,
+   "alert_lines": 332222,
+   "fixed": 3610,
+   "fixed_failed": 601,
+   "sliding": 4942,
+   "sliding_failed": 2268,
+   "feature_rows_fixed": 29463,
+   "feature_rows_sliding": 107485,
+   "node_components": 71486,
+   "sliding_before_s": 417.0,
+   "sliding_after_s": 1.4,
+   "fact_before": "> 12 min (killed)",
+   "fact_after_s": 64.5
+  }
+ },
+ "olap_timings": [
+  {
+   "query": "Q1",
+   "title": "Q1. Busiest failing node (BGL)",
+   "rows": 10,
+   "seconds": 0.406
+  },
+  {
+   "query": "Q2",
+   "title": "Q2. Failure rate by hour of day (both sources)",
+   "rows": 24,
+   "seconds": 4.647
+  },
+  {
+   "query": "Q3",
+   "title": "Q3. Top event templates inside failure windows vs. normal windows (lift)",
+   "rows": 10,
+   "seconds": 2.532
+  },
+  {
+   "query": "Q4",
+   "title": "Q4. Severity mix per component (BGL)  \u2014 drill-down node_component -> severity, as a pivot",
+   "rows": 14,
+   "seconds": 0.56
+  },
+  {
+   "query": "Q5",
+   "title": "Q5. Weekly failure trend with ROLLUP (BGL alerts by week, subtotal by month, grand total)",
+   "rows": 49,
+   "seconds": 1.163
+  },
+  {
+   "query": "Q6",
+   "title": "Q6 (bonus). Drill-down: for the busiest failing node, which components and templates fail",
+   "rows": 3,
+   "seconds": 0.598
+  }
+ ],
+ "q1": [
+  {
+   "node": "R30-M0-N9-C:J16-U01",
+   "alert_lines": 152185,
+   "hours_with_alerts": 8,
+   "first_alert": "2005-06-11 17:17:44.605961",
+   "last_alert": "2005-06-13 04:47:31.679821"
+  },
+  {
+   "node": "NULL",
+   "alert_lines": 248,
+   "hours_with_alerts": 35,
+   "first_alert": "2005-07-06 11:11:15.341280",
+   "last_alert": "2005-12-07 23:15:21.508320"
+  },
+  {
+   "node": "R63-M0-L2-U21-A",
+   "alert_lines": 160,
+   "hours_with_alerts": 22,
+   "first_alert": "2005-08-30 19:45:00.968645",
+   "last_alert": "2005-12-08 18:10:50.536792"
+  },
+  {
+   "node": "R50-M1-NC-I:J18-U11",
+   "alert_lines": 138,
+   "hours_with_alerts": 80,
+   "first_alert": "2005-08-05 09:12:05.460811",
+   "last_alert": "2006-01-04 08:00:05.142912"
+  },
+  {
+   "node": "R00-M0-NC-I:J18-U11",
+   "alert_lines": 123,
+   "hours_with_alerts": 104,
+   "first_alert": "2005-06-20 19:04:11.112031",
+   "last_alert": "2006-01-04 08:00:05.167045"
+  }
+ ],
+ "q2": [
+  {
+   "hour": 0,
+   "bgl_lines": 47719,
+   "bgl_alerts": 1646,
+   "bgl_alert_pct": 3.449,
+   "hdfs_blocks_started": 13204,
+   "hdfs_anomalous_blocks": 495
+  },
+  {
+   "hour": 1,
+   "bgl_lines": 31311,
+   "bgl_alerts": 3725,
+   "bgl_alert_pct": 11.897,
+   "hdfs_blocks_started": 34154,
+   "hdfs_anomalous_blocks": 2130
+  },
+  {
+   "hour": 2,
+   "bgl_lines": 100164,
+   "bgl_alerts": 1269,
+   "bgl_alert_pct": 1.267,
+   "hdfs_blocks_started": 17243,
+   "hdfs_anomalous_blocks": 419
+  },
+  {
+   "hour": 3,
+   "bgl_lines": 87615,
+   "bgl_alerts": 2408,
+   "bgl_alert_pct": 2.748,
+   "hdfs_blocks_started": 34516,
+   "hdfs_anomalous_blocks": 625
+  },
+  {
+   "hour": 4,
+   "bgl_lines": 163564,
+   "bgl_alerts": 5668,
+   "bgl_alert_pct": 3.465,
+   "hdfs_blocks_started": 32405,
+   "hdfs_anomalous_blocks": 1020
+  },
+  {
+   "hour": 5,
+   "bgl_lines": 105977,
+   "bgl_alerts": 3282,
+   "bgl_alert_pct": 3.097,
+   "hdfs_blocks_started": 34922,
+   "hdfs_anomalous_blocks": 1077
+  },
+  {
+   "hour": 6,
+   "bgl_lines": 207452,
+   "bgl_alerts": 2363,
+   "bgl_alert_pct": 1.139,
+   "hdfs_blocks_started": 33372,
+   "hdfs_anomalous_blocks": 707
+  },
+  {
+   "hour": 7,
+   "bgl_lines": 158027,
+   "bgl_alerts": 5394,
+   "bgl_alert_pct": 3.413,
+   "hdfs_blocks_started": 33952,
+   "hdfs_anomalous_blocks": 1683
+  },
+  {
+   "hour": 8,
+   "bgl_lines": 312167,
+   "bgl_alerts": 5665,
+   "bgl_alert_pct": 1.815,
+   "hdfs_blocks_started": 34747,
+   "hdfs_anomalous_blocks": 424
+  },
+  {
+   "hour": 9,
+   "bgl_lines": 293375,
+   "bgl_alerts": 46809,
+   "bgl_alert_pct": 15.955,
+   "hdfs_blocks_started": 35303,
+   "hdfs_anomalous_blocks": 352
+  },
+  {
+   "hour": 10,
+   "bgl_lines": 361778,
+   "bgl_alerts": 7384,
+   "bgl_alert_pct": 2.041,
+   "hdfs_blocks_started": 50606,
+   "hdfs_anomalous_blocks": 1133
+  },
+  {
+   "hour": 11,
+   "bgl_lines": 363389,
+   "bgl_alerts": 8281,
+   "bgl_alert_pct": 2.279,
+   "hdfs_blocks_started": 35427,
+   "hdfs_anomalous_blocks": 813
+  },
+  {
+   "hour": 12,
+   "bgl_lines": 348764,
+   "bgl_alerts": 11590,
+   "bgl_alert_pct": 3.323,
+   "hdfs_blocks_started": 22342,
+   "hdfs_anomalous_blocks": 938
+  },
+  {
+   "hour": 13,
+   "bgl_lines": 118714,
+   "bgl_alerts": 8065,
+   "bgl_alert_pct": 6.794,
+   "hdfs_blocks_started": 0,
+   "hdfs_anomalous_blocks": 0
+  },
+  {
+   "hour": 14,
+   "bgl_lines": 140127,
+   "bgl_alerts": 6437,
+   "bgl_alert_pct": 4.594,
+   "hdfs_blocks_started": 19451,
+   "hdfs_anomalous_blocks": 372
+  },
+  {
+   "hour": 15,
+   "bgl_lines": 202117,
+   "bgl_alerts": 5566,
+   "bgl_alert_pct": 2.754,
+   "hdfs_blocks_started": 13474,
+   "hdfs_anomalous_blocks": 290
+  },
+  {
+   "hour": 16,
+   "bgl_lines": 263822,
+   "bgl_alerts": 2271,
+   "bgl_alert_pct": 0.861,
+   "hdfs_blocks_started": 140,
+   "hdfs_anomalous_blocks": 3
+  },
+  {
+   "hour": 17,
+   "bgl_lines": 297936,
+   "bgl_alerts": 39727,
+   "bgl_alert_pct": 13.334,
+   "hdfs_blocks_started": 0,
+   "hdfs_anomalous_blocks": 0
+  },
+  {
+   "hour": 18,
+   "bgl_lines": 225239,
+   "bgl_alerts": 27228,
+   "bgl_alert_pct": 12.088,
+   "hdfs_blocks_started": 0,
+   "hdfs_anomalous_blocks": 0
+  },
+  {
+   "hour": 19,
+   "bgl_lines": 195735,
+   "bgl_alerts": 32593,
+   "bgl_alert_pct": 16.652,
+   "hdfs_blocks_started": 0,
+   "hdfs_anomalous_blocks": 0
+  },
+  {
+   "hour": 20,
+   "bgl_lines": 179530,
+   "bgl_alerts": 26141,
+   "bgl_alert_pct": 14.561,
+   "hdfs_blocks_started": 15391,
+   "hdfs_anomalous_blocks": 662
+  },
+  {
+   "hour": 21,
+   "bgl_lines": 201873,
+   "bgl_alerts": 27740,
+   "bgl_alert_pct": 13.741,
+   "hdfs_blocks_started": 55267,
+   "hdfs_anomalous_blocks": 2179
+  },
+  {
+   "hour": 22,
+   "bgl_lines": 76058,
+   "bgl_alerts": 29504,
+   "bgl_alert_pct": 38.791,
+   "hdfs_blocks_started": 32464,
+   "hdfs_anomalous_blocks": 610
+  },
+  {
+   "hour": 23,
+   "bgl_lines": 148808,
+   "bgl_alerts": 21466,
+   "bgl_alert_pct": 14.425,
+   "hdfs_blocks_started": 26681,
+   "hdfs_anomalous_blocks": 906
+  }
+ ],
+ "q3": [
+  {
+   "event_id": "E16",
+   "template": "writeBlock <BLK> received exception java.io.IOException: Could not rea",
+   "pct_anomalous_blocks": 19.16,
+   "pct_normal_blocks": 0.0,
+   "lift": "\u221e"
+  },
+  {
+   "event_id": "E18",
+   "template": "Receiving empty packet for block <BLK>",
+   "pct_anomalous_blocks": 2.9,
+   "pct_normal_blocks": 0.0,
+   "lift": "\u221e"
+  },
+  {
+   "event_id": "E19",
+   "template": "Exception in receiveBlock for block <BLK> java.io.IOException: Connect",
+   "pct_anomalous_blocks": 0.32,
+   "pct_normal_blocks": 0.0,
+   "lift": "\u221e"
+  },
+  {
+   "event_id": "E20",
+   "template": "writeBlock <BLK> received exception java.io.IOException: Connection re",
+   "pct_anomalous_blocks": 0.32,
+   "pct_normal_blocks": 0.0,
+   "lift": "\u221e"
+  },
+  {
+   "event_id": "E14",
+   "template": "writeBlock <BLK> received exception <*>",
+   "pct_anomalous_blocks": 0.3,
+   "pct_normal_blocks": 0.0,
+   "lift": "\u221e"
+  },
+  {
+   "event_id": "E41",
+   "template": "PendingReplicationMonitor timed out block <BLK>",
+   "pct_anomalous_blocks": 0.27,
+   "pct_normal_blocks": 0.0,
+   "lift": "\u221e"
+  }
+ ],
+ "q4": [
+  {
+   "component": "KERNEL",
+   "lines": 4246593,
+   "info": 3661952,
+   "warning": 0,
+   "error": 0,
+   "severe": 0,
+   "fatal": 584641,
+   "failure": 0,
+   "alert_pct": 6.69
+  },
+  {
+   "component": "APP",
+   "lines": 210165,
+   "info": 0,
+   "warning": 0,
+   "error": 0,
+   "severe": 0,
+   "fatal": 210165,
+   "failure": 0,
+   "alert_pct": 22.71
+  },
+  {
+   "component": "MMCS",
+   "lines": 88865,
+   "info": 333,
+   "warning": 0,
+   "error": 88529,
+   "severe": 0,
+   "fatal": 3,
+   "failure": 0,
+   "alert_pct": 0.0
+  },
+  {
+   "component": "DISCOVERY",
+   "lines": 79023,
+   "info": 35942,
+   "warning": 19046,
+   "error": 6487,
+   "severe": 17548,
+   "fatal": 0,
+   "failure": 0,
+   "alert_pct": 0.0
+  },
+  {
+   "component": "HARDWARE",
+   "lines": 3272,
+   "info": 0,
+   "warning": 2399,
+   "error": 0,
+   "severe": 873,
+   "fatal": 0,
+   "failure": 0,
+   "alert_pct": 0.0
+  },
+  {
+   "component": "MONITOR",
+   "lines": 1521,
+   "info": 0,
+   "warning": 0,
+   "error": 0,
+   "severe": 0,
+   "fatal": 0,
+   "failure": 1521,
+   "alert_pct": 0.66
+  },
+  {
+   "component": "LINKCARD",
+   "lines": 1170,
+   "info": 964,
+   "warning": 0,
+   "error": 0,
+   "severe": 0,
+   "fatal": 206,
+   "failure": 0,
+   "alert_pct": 17.61
+  }
+ ],
+ "q5_months": [
+  {
+   "year": 2005.0,
+   "month": 6.0,
+   "week": null,
+   "lines": 1197419,
+   "alert_lines": 219023,
+   "alert_pct": 18.291,
+   "grouping_level": 1
+  },
+  {
+   "year": 2005.0,
+   "month": 7.0,
+   "week": null,
+   "lines": 1661625,
+   "alert_lines": 5689,
+   "alert_pct": 0.342,
+   "grouping_level": 1
+  },
+  {
+   "year": 2005.0,
+   "month": 8.0,
+   "week": null,
+   "lines": 383542,
+   "alert_lines": 21503,
+   "alert_pct": 5.606,
+   "grouping_level": 1
+  },
+  {
+   "year": 2005.0,
+   "month": 9.0,
+   "week": null,
+   "lines": 213905,
+   "alert_lines": 32620,
+   "alert_pct": 15.25,
+   "grouping_level": 1
+  },
+  {
+   "year": 2005.0,
+   "month": 10.0,
+   "week": null,
+   "lines": 150657,
+   "alert_lines": 7334,
+   "alert_pct": 4.868,
+   "grouping_level": 1
+  },
+  {
+   "year": 2005.0,
+   "month": 11.0,
+   "week": null,
+   "lines": 604664,
+   "alert_lines": 28008,
+   "alert_pct": 4.632,
+   "grouping_level": 1
+  },
+  {
+   "year": 2005.0,
+   "month": 12.0,
+   "week": null,
+   "lines": 416547,
+   "alert_lines": 17573,
+   "alert_pct": 4.219,
+   "grouping_level": 1
+  },
+  {
+   "year": 2006.0,
+   "month": 1.0,
+   "week": null,
+   "lines": 2902,
+   "alert_lines": 472,
+   "alert_pct": 16.265,
+   "grouping_level": 1
+  }
+ ],
+ "q5_total": {
+  "year": null,
+  "month": null,
+  "week": null,
+  "lines": 4631261,
+  "alert_lines": 332222,
+  "alert_pct": 7.173,
+  "grouping_level": 7
+ },
+ "q6": [
+  {
+   "node": "R30-M0-N9-C:J16-U01",
+   "component": "KERNEL",
+   "event_id": "E285",
+   "template": "data TLB error interrupt",
+   "alert_lines": 152182
+  },
+  {
+   "node": "R30-M0-N9-C:J16-U01",
+   "component": "KERNEL",
+   "event_id": "E129",
+   "template": "machine check interrupt (bit=<*>): L2 DCU read error",
+   "alert_lines": 2
+  },
+  {
+   "node": "R30-M0-N9-C:J16-U01",
+   "component": "KERNEL",
+   "event_id": "E264",
+   "template": "rts panic! - stopping execution",
+   "alert_lines": 1
+  }
+ ],
+ "classification": [
+  {
+   "source": "bgl",
+   "kind": "fixed_1h",
+   "group": "baseline",
+   "model": "DecisionTree",
+   "weighting": "counts",
+   "precision": 0.96,
+   "recall": 0.703030303030303,
+   "f1": 0.8115182711166735,
+   "f1_std": 0.0326172374079615,
+   "seconds": 0.0267014026641845
+  },
+  {
+   "source": "bgl",
+   "kind": "fixed_1h",
+   "group": "baseline",
+   "model": "LogisticRegression",
+   "weighting": "counts",
+   "precision": 0.8247422680412371,
+   "recall": 0.6060606060606061,
+   "f1": 0.6986899563318777,
+   "f1_std": 0.0,
+   "seconds": 1.5392507553100585
+  },
+  {
+   "source": "bgl",
+   "kind": "fixed_1h",
+   "group": "baseline",
+   "model": "LinearSVM",
+   "weighting": "counts",
+   "precision": 0.9,
+   "recall": 0.3409090909090909,
+   "f1": 0.4945054945054945,
+   "f1_std": 0.0,
+   "seconds": 4.382572507858276
+  },
+  {
+   "source": "bgl",
+   "kind": "fixed_1h",
+   "group": "proposed",
+   "model": "RandomForest",
+   "weighting": "tfidf+classweight",
+   "precision": 0.9350849541694612,
+   "recall": 0.5015151515151516,
+   "f1": 0.6528572098009569,
+   "f1_std": 0.0074924956907848,
+   "seconds": 0.521212100982666
+  },
+  {
+   "source": "bgl",
+   "kind": "fixed_1h",
+   "group": "proposed",
+   "model": "XGBoost",
+   "weighting": "tfidf+classweight",
+   "precision": 0.895505546851509,
+   "recall": 0.3863636363636363,
+   "f1": 0.5392705163159712,
+   "f1_std": 0.0224867856450322,
+   "seconds": 31.545026302337646
+  },
+  {
+   "source": "bgl",
+   "kind": "sliding_6h",
+   "group": "baseline",
+   "model": "DecisionTree",
+   "weighting": "counts",
+   "precision": 0.996078431372549,
+   "recall": 0.8741784037558684,
+   "f1": 0.9291490001566386,
+   "f1_std": 0.0612294464882899,
+   "seconds": 0.034356689453125
+  },
+  {
+   "source": "bgl",
+   "kind": "sliding_6h",
+   "group": "baseline",
+   "model": "LogisticRegression",
+   "weighting": "counts",
+   "precision": 0.8820058997050146,
+   "recall": 0.7018779342723005,
+   "f1": 0.7816993464052288,
+   "f1_std": 0.0,
+   "seconds": 1.6932068347930909
+  },
+  {
+   "source": "bgl",
+   "kind": "sliding_6h",
+   "group": "baseline",
+   "model": "LinearSVM",
+   "weighting": "counts",
+   "precision": 0.7880794701986755,
+   "recall": 0.2793427230046948,
+   "f1": 0.412478336221837,
+   "f1_std": 0.0,
+   "seconds": 7.102011013031006
+  },
+  {
+   "source": "bgl",
+   "kind": "sliding_6h",
+   "group": "proposed",
+   "model": "XGBoost",
+   "weighting": "tfidf+classweight",
+   "precision": 0.9742446718344748,
+   "recall": 0.7103286384976526,
+   "f1": 0.8215894813059856,
+   "f1_std": 0.0062794830533861,
+   "seconds": 32.22679905891418
+  },
+  {
+   "source": "bgl",
+   "kind": "sliding_6h",
+   "group": "proposed",
+   "model": "RandomForest",
+   "weighting": "tfidf+classweight",
+   "precision": 0.9587233473255417,
+   "recall": 0.7183098591549296,
+   "f1": 0.8212188239647892,
+   "f1_std": 0.0071974478274556,
+   "seconds": 0.5276720523834229
+  },
+  {
+   "source": "hdfs",
+   "kind": "block",
+   "group": "baseline",
+   "model": "DecisionTree",
+   "weighting": "counts",
+   "precision": 1.0,
+   "recall": 0.9964264443120904,
+   "f1": 0.9982100238663484,
+   "f1_std": 0.0,
+   "seconds": 0.5376500129699707
+  },
+  {
+   "source": "hdfs",
+   "kind": "block",
+   "group": "baseline",
+   "model": "LinearSVM",
+   "weighting": "counts",
+   "precision": 1.0,
+   "recall": 0.9916617033948778,
+   "f1": 0.9958133971291868,
+   "f1_std": 0.0,
+   "seconds": 17.131593561172487
+  },
+  {
+   "source": "hdfs",
+   "kind": "block",
+   "group": "baseline",
+   "model": "LogisticRegression",
+   "weighting": "counts",
+   "precision": 1.0,
+   "recall": 0.9910661107802262,
+   "f1": 0.9955130122644332,
+   "f1_std": 0.0,
+   "seconds": 2.76937198638916
+  },
+  {
+   "source": "hdfs",
+   "kind": "block",
+   "group": "proposed",
+   "model": "RandomForest",
+   "weighting": "tfidf+classweight",
+   "precision": 1.0,
+   "recall": 0.9983323406789756,
+   "f1": 0.99916546026513,
+   "f1_std": 0.0001333770823694,
+   "seconds": 6.488612699508667
+  },
+  {
+   "source": "hdfs",
+   "kind": "block",
+   "group": "proposed",
+   "model": "XGBoost",
+   "weighting": "tfidf+classweight",
+   "precision": 1.0,
+   "recall": 0.9982132221560452,
+   "f1": 0.9991058122205664,
+   "f1_std": 0.0,
+   "seconds": 33.66469583511353
+  }
+ ],
+ "clustering": [
+  {
+   "source": "hdfs",
+   "kind": "block",
+   "method": "PCA (k=6, Q-stat)",
+   "precision": 0.9969154842689698,
+   "recall": 0.9624776652769506,
+   "f1": 0.9793939393939394
+  },
+  {
+   "source": "hdfs",
+   "kind": "block",
+   "method": "k-means (k=8, dist)",
+   "precision": 0.7675189393939394,
+   "recall": 0.9654556283502084,
+   "f1": 0.8551833289369559
+  },
+  {
+   "source": "bgl",
+   "kind": "fixed_1h",
+   "method": "PCA (k=47, Q-stat)",
+   "precision": 0.2198443579766537,
+   "recall": 0.8560606060606061,
+   "f1": 0.3498452012383901
+  },
+  {
+   "source": "bgl",
+   "kind": "fixed_1h",
+   "method": "k-means (k=8, dist)",
+   "precision": 0.2154696132596685,
+   "recall": 0.8863636363636364,
+   "f1": 0.3466666666666667
+  },
+  {
+   "source": "bgl",
+   "kind": "sliding_6h",
+   "method": "PCA (k=47, Q-stat)",
+   "precision": 0.4630788485607008,
+   "recall": 0.8685446009389671,
+   "f1": 0.6040816326530613
+  },
+  {
+   "source": "bgl",
+   "kind": "sliding_6h",
+   "method": "k-means (k=8, dist)",
+   "precision": 0.4577922077922078,
+   "recall": 0.9929577464788732,
+   "f1": 0.6266666666666667
+  }
+ ],
+ "rules": {
+  "bgl_n": 33451,
+  "hdfs_n": 165,
+  "bgl_top": [
+   {
+    "antecedents": "E101 & E278",
+    "consequents": "E226",
+    "support": 0.0105820105820105,
+    "confidence": 0.8571428571428571,
+    "lift": 39.27272727272727
+   },
+   {
+    "antecedents": "E281",
+    "consequents": "E275",
+    "support": 0.0317460317460317,
+    "confidence": 1.0,
+    "lift": 31.5
+   },
+   {
+    "antecedents": "E112 & E15",
+    "consequents": "E134",
+    "support": 0.0134479717813051,
+    "confidence": 0.6288659793814433,
+    "lift": 27.96604002425713
+   },
+   {
+    "antecedents": "E14 & E218",
+    "consequents": "E55",
+    "support": 0.0130070546737213,
+    "confidence": 0.5315315315315315,
+    "lift": 21.72096420745069
+   },
+   {
+    "antecedents": "E47",
+    "consequents": "E258",
+    "support": 0.0123456790123456,
+    "confidence": 1.0,
+    "lift": 21.703349282296653
+   },
+   {
+    "antecedents": "E202 & E301",
+    "consequents": "E97",
+    "support": 0.025352733686067,
+    "confidence": 1.0,
+    "lift": 18.9
+   },
+   {
+    "antecedents": "E101 & E278",
+    "consequents": "E226",
+    "support": 0.0105820105820105,
+    "confidence": 0.8571428571428571,
+    "lift": 39.27272727272727
+   },
+   {
+    "antecedents": "E278 & E39",
+    "consequents": "E226",
+    "support": 0.0105820105820105,
+    "confidence": 0.8571428571428571,
+    "lift": 39.27272727272727
+   },
+   {
+    "antecedents": "E280 & E39",
+    "consequents": "E226",
+    "support": 0.0105820105820105,
+    "confidence": 0.7619047619047619,
+    "lift": 34.90909090909091
+   },
+   {
+    "antecedents": "E101 & E280",
+    "consequents": "E226",
+    "support": 0.0105820105820105,
+    "confidence": 0.7384615384615385,
+    "lift": 33.83496503496504
+   }
+  ],
+  "hdfs_top": [
+   {
+    "antecedents": "E12",
+    "consequents": "E11",
+    "support": 0.1031595201330324,
+    "confidence": 1.0,
+    "lift": 9.693724812895798
+   },
+   {
+    "antecedents": "E11",
+    "consequents": "E12",
+    "support": 0.1031595201330324,
+    "confidence": 1.0,
+    "lift": 9.693724812895798
+   },
+   {
+    "antecedents": "E12 & E4",
+    "consequents": "E11",
+    "support": 0.1031595201330324,
+    "confidence": 1.0,
+    "lift": 9.693724812895798
+   },
+   {
+    "antecedents": "E11 & E4",
+    "consequents": "E12",
+    "support": 0.1031595201330324,
+    "confidence": 1.0,
+    "lift": 9.693724812895798
+   }
+  ]
+ },
+ "failure_events_bgl": [
+  {
+   "event_id": "E285",
+   "template": "data TLB error interrupt",
+   "lines": 152734,
+   "alert_share": 1.0
+  },
+  {
+   "event_id": "E296",
+   "template": "data storage interrupt",
+   "lines": 63493,
+   "alert_share": 1.0
+  },
+  {
+   "event_id": "E36",
+   "template": "ciod: Error reading message prefix on CioStream socket to <*>, Link has been sev",
+   "lines": 26546,
+   "alert_share": 1.0
+  },
+  {
+   "event_id": "E276",
+   "template": "Lustre mount FAILED : <*> : point <*>",
+   "lines": 26426,
+   "alert_share": 1.0
+  },
+  {
+   "event_id": "E258",
+   "template": "rts: kernel terminated for reason <*>",
+   "lines": 23338,
+   "alert_share": 1.0
+  },
+  {
+   "event_id": "E21",
+   "template": "ciod: Error reading message prefix after LOAD_MESSAGE on CioStream socket to <*>",
+   "lines": 15273,
+   "alert_share": 1.0
+  },
+  {
+   "event_id": "E18",
+   "template": "Error receiving packet on tree network, expecting type <*> instead of type <*> (",
+   "lines": 6144,
+   "alert_share": 1.0
+  },
+  {
+   "event_id": "E211",
+   "template": "Lustre mount FAILED : <*> : block_id : location",
+   "lines": 5105,
+   "alert_share": 1.0
+  }
+ ],
+ "templates": {
+  "E101": "PrepareForService is being done on this Midplane (<*>, <*>, <*>) by <*>",
+  "E129": "machine check interrupt (bit=<*>): L2 DCU read error",
+  "E226": "ciodb exited abnormally due to signal: <*>",
+  "E264": "rts panic! - stopping execution",
+  "E275": "DDR machine check register: <*> <*>",
+  "E278": "job <*> timed out. Block freed.",
+  "E280": "ciodb has been restarted.",
+  "E281": "mask..................<*>",
+  "E285": "data TLB error interrupt",
+  "E288": "chip select...........<*>",
+  "E39": "EndServiceAction is restarting the <*> cards in Midplane <*> as part of Service Action <*>",
+  "E1": "Receiving block <BLK> src: /<IP> dest: /<IP>",
+  "E11": "BLOCK* ask <IP> to replicate <BLK> to datanode(s) <IP>",
+  "E12": "<IP> Starting thread to transfer block <BLK> to <IP>",
+  "E16": "writeBlock <BLK> received exception java.io.IOException: Could not read from stream",
+  "E18": "Receiving empty packet for block <BLK>",
+  "E2": "BLOCK* NameSystem.allocateBlock: <*> <BLK>",
+  "E3": "PacketResponder <NUM> for block <BLK> <*>",
+  "E4": "Received block <BLK> of size <NUM> from /<IP>",
+  "E5": "BLOCK* NameSystem.addStoredBlock: blockMap updated: <IP> is added to <BLK> size <NUM>"
+ },
+ "sweep": [
+  {
+   "name": "mlp-r32-lr5e-4-3ep",
+   "exact": 0.78,
+   "f1": 0.9701949273673001,
+   "clause": 0.9905454545454545,
+   "rank": 32,
+   "lr": 0.0005,
+   "epochs": 3.0,
+   "train_n": 4000,
+   "mlp": true
+  },
+  {
+   "name": "mlp-lr5e-4",
+   "exact": 0.766,
+   "f1": 0.9680190006111049,
+   "clause": 0.9894545454545455,
+   "rank": 16,
+   "lr": 0.0005,
+   "epochs": 2,
+   "train_n": 4000,
+   "mlp": true
+  },
+  {
+   "name": "mlp-r32",
+   "exact": 0.766,
+   "f1": 0.968394658733572,
+   "clause": 0.9903636363636363,
+   "rank": 32,
+   "lr": 0.0002,
+   "epochs": 2,
+   "train_n": 4000,
+   "mlp": true
+  },
+  {
+   "name": "mlp-3ep",
+   "exact": 0.756,
+   "f1": 0.9679279197787918,
+   "clause": 0.9905454545454545,
+   "rank": 16,
+   "lr": 0.0002,
+   "epochs": 3.0,
+   "train_n": 4000,
+   "mlp": true
+  },
+  {
+   "name": "r16-mlp",
+   "exact": 0.746,
+   "f1": 0.9660294432231884,
+   "clause": 0.99,
+   "rank": 16,
+   "lr": 0.0002,
+   "epochs": 2,
+   "train_n": 4000,
+   "mlp": true
+  },
+  {
+   "name": "r16-lr5e-4",
+   "exact": 0.716,
+   "f1": 0.9599888095807737,
+   "clause": 0.9905454545454545,
+   "rank": 16,
+   "lr": 0.0005,
+   "epochs": 2,
+   "train_n": 4000,
+   "mlp": false
+  },
+  {
+   "name": "r16-3ep",
+   "exact": 0.714,
+   "f1": 0.9599489512460334,
+   "clause": 0.9896363636363636,
+   "rank": 16,
+   "lr": 0.0002,
+   "epochs": 3.0,
+   "train_n": 4000,
+   "mlp": false
+  },
+  {
+   "name": "r32",
+   "exact": 0.702,
+   "f1": 0.959052281124883,
+   "clause": 0.99,
+   "rank": 32,
+   "lr": 0.0002,
+   "epochs": 2,
+   "train_n": 4000,
+   "mlp": false
+  },
+  {
+   "name": "r8",
+   "exact": 0.66,
+   "f1": 0.9506316622331036,
+   "clause": 0.9890909090909091,
+   "rank": 8,
+   "lr": 0.0002,
+   "epochs": 2,
+   "train_n": 4000,
+   "mlp": false
+  },
+  {
+   "name": "r16-lr1e-4",
+   "exact": 0.648,
+   "f1": 0.9492632667445575,
+   "clause": 0.9896363636363636,
+   "rank": 16,
+   "lr": 0.0001,
+   "epochs": 2,
+   "train_n": 4000,
+   "mlp": false
+  },
+  {
+   "name": "r16-n2000",
+   "exact": 0.632,
+   "f1": 0.9468837241555649,
+   "clause": 0.9892727272727273,
+   "rank": 16,
+   "lr": 0.0002,
+   "epochs": 2,
+   "train_n": 2000,
+   "mlp": false
+  },
+  {
+   "name": "r16-n500",
+   "exact": 0.56,
+   "f1": 0.9282730324856574,
+   "clause": 0.9876363636363636,
+   "rank": 16,
+   "lr": 0.0002,
+   "epochs": 2,
+   "train_n": 500,
+   "mlp": false
+  },
+  {
+   "name": "r16-n1000",
+   "exact": 0.556,
+   "f1": 0.923967629317829,
+   "clause": 0.9876363636363636,
+   "rank": 16,
+   "lr": 0.0002,
+   "epochs": 2,
+   "train_n": 1000,
+   "mlp": false
+  }
+ ],
+ "sweep_baseline": {
+  "zero-shot": {
+   "exact_match": 0.022,
+   "token_f1": 0.7666159553624613,
+   "clause_agreement": 0.9827272727272728
+  },
+  "3-shot": {
+   "exact_match": 0.506,
+   "token_f1": 0.8967543363716736,
+   "clause_agreement": 0.9843636363636363
+  }
+ },
+ "wh": {
+  "zero-shot": {
+   "n": 367,
+   "exact_match": 0.0,
+   "token_f1": 0.5014333143255438,
+   "clause_agreement": 0.9363388654941788,
+   "exec_accuracy": 0.17166212534059946,
+   "exec_error_rate": 0.6321525885558583
+  },
+  "3-shot": {
+   "n": 367,
+   "exact_match": 0.2098092643051771,
+   "token_f1": 0.737836350919976,
+   "clause_agreement": 0.9346049046321526,
+   "exec_accuracy": 0.3760217983651226,
+   "exec_error_rate": 0.21525885558583105
+  },
+  "sqlcc-adapter": {
+   "n": 367,
+   "exact_match": 0.0027247956403269754,
+   "token_f1": 0.3889655368124444,
+   "clause_agreement": 0.878622739658162,
+   "exec_accuracy": 0.043596730245231606,
+   "exec_error_rate": 0.5885558583106267
+  },
+  "lora": {
+   "n": 367,
+   "exact_match": 0.9863760217983651,
+   "token_f1": 0.9977033865317244,
+   "clause_agreement": 1.0,
+   "exec_accuracy": 0.989100817438692,
+   "exec_error_rate": 0.0,
+   "train_loss": 0.11626000032908675,
+   "train_seconds": 1210.0,
+   "train_n": 1468,
+   "trainable_params": 36929536,
+   "peak_vram_gb": 22.58,
+   "per_template": {
+    "alert_share_component": 1.0,
+    "alerts_by_hour_of_day": 1.0,
+    "alerts_by_level": 0.0,
+    "alerts_by_node_top": 1.0,
+    "alerts_for_node": 1.0,
+    "alerts_on_day": 1.0,
+    "anomalous_blocks": 1.0,
+    "anomalous_blocks_with_event": 1.0,
+    "anomaly_rate": 1.0,
+    "avg_events_per_block": 1.0,
+    "block_label": 1.0,
+    "blocks_total": 1.0,
+    "blocks_with_event": 1.0,
+    "busiest_hours_on_day": 1.0,
+    "count_alert_lines": 1.0,
+    "count_lines_source": 1.0,
+    "distinct_nodes": 1.0,
+    "event_lift_anomalous": 1.0,
+    "events_in_block": 1.0,
+    "failed_windows": 1.0,
+    "first_last_ts": 1.0,
+    "lines_by_level": 0.833,
+    "lines_for_component": 0.95,
+    "lines_for_event": 1.0,
+    "lines_in_week": 1.0,
+    "lines_on_day": 1.0,
+    "messages_sample": 1.0,
+    "node_components": 1.0,
+    "node_top_event": 1.0,
+    "severity_mix": 0.5,
+    "template_text": 1.0,
+    "templates_per_source": 1.0,
+    "top_templates": 1.0,
+    "weekly_alerts": 1.0,
+    "window_failure_rate": 1.0
+   },
+   "samples": [
+    {
+     "q": "Query the warehouse: how many alert lines did node R53-M0-N4-I:J18-U01 produce.",
+     "pred": "SELECT COUNT(*) FROM fact_log_event f JOIN dim_node_component nc ON nc.node_comp_key = f.node_comp_key WHERE f.source = 'bgl' AND f.is_alert = 1 AND nc.node = 'R53-M0-N4-I:J18-U01'",
+     "gold": "SELECT COUNT(*) FROM fact_log_event f JOIN dim_node_component nc ON nc.node_comp_key = f.node_comp_key WHERE f.source = 'bgl' AND f.is_alert = 1 AND nc.node = 'R53-M0-N4-I:J18-U01'"
+    },
+    {
+     "q": "Event templates inside block blk_-5396192637092509598?",
+     "pred": "SELECT t.event_id, c.event_count FROM fact_window_event_count c JOIN dim_session_window w ON w.window_key = c.window_key JOIN dim_event_template t ON t.template_key = c.template_key WHERE w.source = 'hdfs' AND w.kind = 'block' AND w.window_id = 'blk_-5396192637092509598' ORDER BY c.event_count DESC",
+     "gold": "SELECT t.event_id, c.event_count FROM fact_window_event_count c JOIN dim_session_window w ON w.window_key = c.window_key JOIN dim_event_template t ON t.template_key = c.template_key WHERE w.source = 'hdfs' AND w.kind = 'block' AND w.window_id = 'blk_-5396192637092509598' ORDER BY c.event_count DESC"
+    },
+    {
+     "q": "Please tell me: how many HDFS blocks contain event E34?",
+     "pred": "SELECT COUNT(DISTINCT c.window_key) FROM fact_window_event_count c JOIN dim_session_window w ON w.window_key = c.window_key JOIN dim_event_template t ON t.template_key = c.template_key WHERE w.source = 'hdfs' AND w.kind = 'block' AND t.source = 'hdfs' AND t.event_id = 'E34'",
+     "gold": "SELECT COUNT(DISTINCT c.window_key) FROM fact_window_event_count c JOIN dim_session_window w ON w.window_key = c.window_key JOIN dim_event_template t ON t.template_key = c.template_key WHERE w.source = 'hdfs' AND w.kind = 'block' AND t.source = 'hdfs' AND t.event_id = 'E34'"
+    },
+    {
+     "q": "How many BGL alert lines were logged on 2005-10-04?",
+     "pred": "SELECT COUNT(*) FROM fact_log_event f JOIN dim_time d ON d.time_key = f.time_key WHERE f.source = 'bgl' AND f.is_alert = 1 AND d.day = '2005-10-04'",
+     "gold": "SELECT COUNT(*) FROM fact_log_event f JOIN dim_time d ON d.time_key = f.time_key WHERE f.source = 'bgl' AND f.is_alert = 1 AND d.day = '2005-10-04'"
+    },
+    {
+     "q": "Query the warehouse: which components appear on node R56-M1-N0-I:J18-U01 and with how many lines.",
+     "pred": "SELECT nc.component, COUNT(*) AS lines FROM fact_log_event f JOIN dim_node_component nc ON nc.node_comp_key = f.node_comp_key WHERE nc.node = 'R56-M1-N0-I:J18-U01' GROUP BY nc.component ORDER BY lines DESC",
+     "gold": "SELECT nc.component, COUNT(*) AS lines FROM fact_log_event f JOIN dim_node_component nc ON nc.node_comp_key = f.node_comp_key WHERE nc.node = 'R56-M1-N0-I:J18-U01' GROUP BY nc.component ORDER BY lines DESC"
+    },
+    {
+     "q": "How many bgl lines were logged on 2006-01-03?",
+     "pred": "SELECT COUNT(*) FROM fact_log_event f JOIN dim_time d ON d.time_key = f.time_key WHERE f.source = 'bgl' AND d.day = '2006-01-03'",
+     "gold": "SELECT COUNT(*) FROM fact_log_event f JOIN dim_time d ON d.time_key = f.time_key WHERE f.source = 'bgl' AND d.day = '2006-01-03'"
+    }
+   ]
+  }
+ },
+ "wh_dataset": {
+  "templates": 35,
+  "examples": 1835,
+  "train": 1468,
+  "eval": 367,
+  "dropped": {
+   "duplicate": 11512
+  },
+  "per_template": {
+   "count_lines_source": 10,
+   "count_alert_lines": 5,
+   "alerts_by_node_top": 20,
+   "alerts_for_node": 100,
+   "lines_for_component": 100,
+   "severity_mix": 10,
+   "lines_by_level": 60,
+   "top_templates": 40,
+   "lines_for_event": 100,
+   "template_text": 100,
+   "anomalous_blocks": 5,
+   "blocks_total": 5,
+   "anomaly_rate": 5,
+   "events_in_block": 100,
+   "block_label": 100,
+   "blocks_with_event": 100,
+   "anomalous_blocks_with_event": 100,
+   "alerts_by_hour_of_day": 5,
+   "alerts_on_day": 100,
+   "lines_on_day": 100,
+   "busiest_hours_on_day": 100,
+   "weekly_alerts": 10,
+   "failed_windows": 10,
+   "window_failure_rate": 10,
+   "node_components": 100,
+   "node_top_event": 100,
+   "first_last_ts": 10,
+   "distinct_nodes": 5,
+   "templates_per_source": 10,
+   "avg_events_per_block": 5,
+   "alert_share_component": 5,
+   "event_lift_anomalous": 100,
+   "messages_sample": 100,
+   "lines_in_week": 100,
+   "alerts_by_level": 5
+  }
+ },
+ "receipts": [
+  {
+   "run_id": "dda3f653f320",
+   "label": "prompting-baseline",
+   "started": "2026-09-27 18:46",
+   "wall_min": 1.0,
+   "status": "ok",
+   "credited": false,
+   "gpu": "NVIDIA GeForce RTX 5090",
+   "peak_gb": 3.3,
+   "notes": "Qwen/Qwen2.5-Coder-1.5B-Instruct n=50 shots=3"
+  },
+  {
+   "run_id": "efa1bc79689e",
+   "label": "lora-r16-1.0ep",
+   "started": "2026-09-27 18:52",
+   "wall_min": 0.1,
+   "status": "failed",
+   "credited": false,
+   "gpu": "NVIDIA GeForce RTX 5090",
+   "peak_gb": 2.9,
+   "notes": "train_n=500 lr=0.0002 targets=q_proj,k_proj,v_proj,o_proj"
+  },
+  {
+   "run_id": "69ea754ca6fe",
+   "label": "lora-r16-1.0ep",
+   "started": "2026-09-27 18:53",
+   "wall_min": 0.1,
+   "status": "failed",
+   "credited": false,
+   "gpu": "NVIDIA GeForce RTX 5090",
+   "peak_gb": 2.9,
+   "notes": "train_n=500 lr=0.0002 targets=q_proj,k_proj,v_proj,o_proj"
+  },
+  {
+   "run_id": "5fd9d8bfd8a6",
+   "label": "lora-r16-1.0ep",
+   "started": "2026-09-27 18:54",
+   "wall_min": 1.8,
+   "status": "ok",
+   "credited": false,
+   "gpu": "NVIDIA GeForce RTX 5090",
+   "peak_gb": 8.6,
+   "notes": "train_n=500 lr=0.0002 targets=q_proj,k_proj,v_proj,o_proj"
+  },
+  {
+   "run_id": "addb72448078",
+   "label": "prompting-baseline",
+   "started": "2026-09-27 18:58",
+   "wall_min": 1.4,
+   "status": "ok",
+   "credited": false,
+   "gpu": "NVIDIA GeForce RTX 5090",
+   "peak_gb": 3.4,
+   "notes": "Qwen/Qwen2.5-Coder-1.5B-Instruct n=500 shots=3"
+  },
+  {
+   "run_id": "b75a53366458",
+   "label": "lora-r16-2.0ep",
+   "started": "2026-09-27 19:00",
+   "wall_min": 4.2,
+   "status": "ok",
+   "credited": true,
+   "gpu": "NVIDIA GeForce RTX 5090",
+   "peak_gb": 11.3,
+   "notes": "train_n=4000 lr=0.0002 targets=q_proj,k_proj,v_proj,o_proj"
+  },
+  {
+   "run_id": "443212fc8927",
+   "label": "prompting-baseline",
+   "started": "2026-09-27 19:21",
+   "wall_min": 0.3,
+   "status": "ok",
+   "credited": false,
+   "gpu": "NVIDIA GeForce RTX 5090",
+   "peak_gb": 3.3,
+   "notes": "Qwen/Qwen2.5-Coder-1.5B-Instruct n=50 shots=3"
+  },
+  {
+   "run_id": "20ed68e787c5",
+   "label": "lora-r16-1.0ep",
+   "started": "2026-09-27 19:22",
+   "wall_min": 1.8,
+   "status": "ok",
+   "credited": false,
+   "gpu": "NVIDIA GeForce RTX 5090",
+   "peak_gb": 8.6,
+   "notes": "train_n=500 lr=0.0002 targets=q_proj,k_proj,v_proj,o_proj"
+  },
+  {
+   "run_id": "716bfa07c222",
+   "label": "prompting-baseline",
+   "started": "2026-09-27 19:24",
+   "wall_min": 1.3,
+   "status": "ok",
+   "credited": false,
+   "gpu": "NVIDIA GeForce RTX 5090",
+   "peak_gb": 3.4,
+   "notes": "Qwen/Qwen2.5-Coder-1.5B-Instruct n=500 shots=3"
+  },
+  {
+   "run_id": "b40c3a45ec24",
+   "label": "lora-r16-2.0ep",
+   "started": "2026-09-27 19:25",
+   "wall_min": 3.7,
+   "status": "ok",
+   "credited": true,
+   "gpu": "NVIDIA GeForce RTX 5090",
+   "peak_gb": 11.3,
+   "notes": "train_n=4000 lr=0.0002 targets=q_proj,k_proj,v_proj,o_proj"
+  },
+  {
+   "run_id": "194030e74689",
+   "label": "lora-r8-2ep",
+   "started": "2026-09-27 19:33",
+   "wall_min": 3.5,
+   "status": "ok",
+   "credited": true,
+   "gpu": "NVIDIA GeForce RTX 5090",
+   "peak_gb": 11.3,
+   "notes": "train_n=4000 lr=0.0002 targets=q_proj,k_proj,v_proj,o_proj"
+  },
+  {
+   "run_id": "bc7ac17eaca0",
+   "label": "lora-r32-2ep",
+   "started": "2026-09-27 19:36",
+   "wall_min": 3.7,
+   "status": "ok",
+   "credited": true,
+   "gpu": "NVIDIA GeForce RTX 5090",
+   "peak_gb": 11.4,
+   "notes": "train_n=4000 lr=0.0002 targets=q_proj,k_proj,v_proj,o_proj"
+  },
+  {
+   "run_id": "74c3125dc170",
+   "label": "lora-r16-2ep",
+   "started": "2026-09-27 19:40",
+   "wall_min": 4.6,
+   "status": "ok",
+   "credited": true,
+   "gpu": "NVIDIA GeForce RTX 5090",
+   "peak_gb": 13.5,
+   "notes": "train_n=4000 lr=0.0002 targets=q_proj,k_proj,v_proj,o_proj,gate_proj,up_proj,down_proj"
+  },
+  {
+   "run_id": "c1d06a86d049",
+   "label": "lora-r16-2ep",
+   "started": "2026-09-27 19:45",
+   "wall_min": 1.8,
+   "status": "ok",
+   "credited": false,
+   "gpu": "NVIDIA GeForce RTX 5090",
+   "peak_gb": 8.6,
+   "notes": "train_n=500 lr=0.0002 targets=q_proj,k_proj,v_proj,o_proj"
+  },
+  {
+   "run_id": "7d9364239a29",
+   "label": "lora-r16-2ep",
+   "started": "2026-09-27 19:46",
+   "wall_min": 2.0,
+   "status": "ok",
+   "credited": true,
+   "gpu": "NVIDIA GeForce RTX 5090",
+   "peak_gb": 8.6,
+   "notes": "train_n=1000 lr=0.0002 targets=q_proj,k_proj,v_proj,o_proj"
+  },
+  {
+   "run_id": "35a8aac8d807",
+   "label": "lora-r16-2ep",
+   "started": "2026-09-27 19:48",
+   "wall_min": 2.6,
+   "status": "ok",
+   "credited": true,
+   "gpu": "NVIDIA GeForce RTX 5090",
+   "peak_gb": 10.7,
+   "notes": "train_n=2000 lr=0.0002 targets=q_proj,k_proj,v_proj,o_proj"
+  },
+  {
+   "run_id": "a1999b157c01",
+   "label": "lora-r16-2ep",
+   "started": "2026-09-27 19:51",
+   "wall_min": 3.4,
+   "status": "ok",
+   "credited": true,
+   "gpu": "NVIDIA GeForce RTX 5090",
+   "peak_gb": 11.3,
+   "notes": "train_n=4000 lr=0.0001 targets=q_proj,k_proj,v_proj,o_proj"
+  },
+  {
+   "run_id": "ff7f3e717bc9",
+   "label": "lora-r16-2ep",
+   "started": "2026-09-27 19:55",
+   "wall_min": 3.4,
+   "status": "ok",
+   "credited": true,
+   "gpu": "NVIDIA GeForce RTX 5090",
+   "peak_gb": 11.3,
+   "notes": "train_n=4000 lr=0.0005 targets=q_proj,k_proj,v_proj,o_proj"
+  },
+  {
+   "run_id": "130c7555c338",
+   "label": "lora-r16-3.0ep",
+   "started": "2026-09-27 19:58",
+   "wall_min": 4.5,
+   "status": "ok",
+   "credited": true,
+   "gpu": "NVIDIA GeForce RTX 5090",
+   "peak_gb": 11.3,
+   "notes": "train_n=4000 lr=0.0002 targets=q_proj,k_proj,v_proj,o_proj"
+  },
+  {
+   "run_id": "c3b7b009e942",
+   "label": "lora-r16-2ep",
+   "started": "2026-09-27 20:06",
+   "wall_min": 4.5,
+   "status": "ok",
+   "credited": true,
+   "gpu": "NVIDIA GeForce RTX 5090",
+   "peak_gb": 13.5,
+   "notes": "train_n=4000 lr=0.0005 targets=q_proj,k_proj,v_proj,o_proj,gate_proj,up_proj,down_proj"
+  },
+  {
+   "run_id": "01f3675a512f",
+   "label": "lora-r16-3.0ep",
+   "started": "2026-09-27 20:11",
+   "wall_min": 5.7,
+   "status": "ok",
+   "credited": true,
+   "gpu": "NVIDIA GeForce RTX 5090",
+   "peak_gb": 13.5,
+   "notes": "train_n=4000 lr=0.0002 targets=q_proj,k_proj,v_proj,o_proj,gate_proj,up_proj,down_proj"
+  },
+  {
+   "run_id": "2e66b16fbf9a",
+   "label": "lora-r32-2ep",
+   "started": "2026-09-27 20:17",
+   "wall_min": 4.5,
+   "status": "ok",
+   "credited": true,
+   "gpu": "NVIDIA GeForce RTX 5090",
+   "peak_gb": 13.8,
+   "notes": "train_n=4000 lr=0.0002 targets=q_proj,k_proj,v_proj,o_proj,gate_proj,up_proj,down_proj"
+  },
+  {
+   "run_id": "68405c27f1a4",
+   "label": "lora-r32-3.0ep",
+   "started": "2026-09-27 20:21",
+   "wall_min": 5.9,
+   "status": "ok",
+   "credited": true,
+   "gpu": "NVIDIA GeForce RTX 5090",
+   "peak_gb": 13.8,
+   "notes": "train_n=4000 lr=0.0005 targets=q_proj,k_proj,v_proj,o_proj,gate_proj,up_proj,down_proj"
+  },
+  {
+   "run_id": "adfcadaa435a",
+   "label": "t2sql-wh-baseline",
+   "started": "2026-12-05 22:52",
+   "wall_min": 5.1,
+   "status": "ok",
+   "credited": true,
+   "gpu": "NVIDIA GeForce RTX 5090",
+   "peak_gb": 3.4,
+   "notes": "Qwen/Qwen2.5-Coder-1.5B-Instruct mode=baseline"
+  },
+  {
+   "run_id": "6f016a06fdb5",
+   "label": "t2sql-wh-sqlcc-adapter",
+   "started": "2026-12-05 22:57",
+   "wall_min": 4.7,
+   "status": "ok",
+   "credited": true,
+   "gpu": "NVIDIA GeForce RTX 5090",
+   "peak_gb": 3.4,
+   "notes": "Qwen/Qwen2.5-Coder-1.5B-Instruct mode=adapter"
+  },
+  {
+   "run_id": "aadfc34c89fc",
+   "label": "t2sql-wh-lora-r32",
+   "started": "2026-12-05 23:02",
+   "wall_min": 8.5,
+   "status": "ok",
+   "credited": true,
+   "gpu": "NVIDIA GeForce RTX 5090",
+   "peak_gb": 22.4,
+   "notes": "Qwen/Qwen2.5-Coder-1.5B-Instruct mode=lora"
+  },
+  {
+   "run_id": "dfdae13cd492",
+   "label": "t2sql-wh-baseline",
+   "started": "2026-12-05 23:32",
+   "wall_min": 6.3,
+   "status": "ok",
+   "credited": true,
+   "gpu": "NVIDIA GeForce RTX 5090",
+   "peak_gb": 3.3,
+   "notes": "Qwen/Qwen2.5-Coder-1.5B-Instruct mode=baseline"
+  },
+  {
+   "run_id": "4c49de43817c",
+   "label": "t2sql-wh-sqlcc-adapter",
+   "started": "2026-12-05 23:38",
+   "wall_min": 6.2,
+   "status": "ok",
+   "credited": true,
+   "gpu": "NVIDIA GeForce RTX 5090",
+   "peak_gb": 3.4,
+   "notes": "Qwen/Qwen2.5-Coder-1.5B-Instruct mode=adapter"
+  },
+  {
+   "run_id": "0e2b046f88bf",
+   "label": "t2sql-wh-lora-r32",
+   "started": "2026-12-05 23:44",
+   "wall_min": 10.6,
+   "status": "failed",
+   "credited": false,
+   "gpu": "NVIDIA GeForce RTX 5090",
+   "peak_gb": 21.7,
+   "notes": "Qwen/Qwen2.5-Coder-1.5B-Instruct mode=lora"
+  },
+  {
+   "run_id": "a38821459140",
+   "label": "t2sql-wh-lora-r32",
+   "started": "2026-12-06 01:36",
+   "wall_min": 45.2,
+   "status": "ok",
+   "credited": true,
+   "gpu": "NVIDIA GeForce RTX 5090",
+   "peak_gb": 22.6,
+   "notes": "Qwen/Qwen2.5-Coder-1.5B-Instruct mode=lora"
+  }
+ ],
+ "receipt_summary": {
+  "n": 30,
+  "credited": 20,
+  "gpu_hours": 2.54
+ }
+}

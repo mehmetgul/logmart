@@ -1,0 +1,4 @@
+node,component,event_id,template,alert_lines
+R30-M0-N9-C:J16-U01,KERNEL,E285,data TLB error interrupt,152182
+R30-M0-N9-C:J16-U01,KERNEL,E129,machine check interrupt (bit=<*>): L2 DCU read error,2
+R30-M0-N9-C:J16-U01,KERNEL,E264,rts panic! - stopping execution,1
